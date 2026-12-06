@@ -1,0 +1,7 @@
+mlx>=0.32.5
+# Needs an mlx-lm build with native plamo3 fused Metal kernels (>=0.32.3 or git main).
+mlx-lm>=0.32.3
+numpy
+numba
+transformers
+huggingface-hub
