@@ -67,6 +67,8 @@ OpenAI 互換の `/v1/completions`（PFML3 生プロンプト + SSE ストリー
 ## クレジット・ライセンス
 
 - このリポジトリ内のサーバー・カーネルコードは **MIT License**（`LICENSE` 参照）です。
-- モデル重みは含まれていません。ダウンロードして利用する PLaMo 3 Translate 本体および派生 MTP ドラフターは **PLaMo Community License** の対象です：
+  - `plamo_kernels.py` の Metal カーネルは `mlx-lm`（`mlx_lm/models/plamo3.py`, Copyright © 2026 Apple Inc., MIT License）をベースに拡張しています（詳細は `LICENSE` 内の Third-Party Notices を参照）。
+- モデル重みはこのリポジトリに含まれていません。ダウンロードして利用する PLaMo 3 Translate 本体および派生 MTP ドラフターは **PLaMo Community License**（[日本語版](https://plamo.preferredai.jp/info/plamo-community-license-ja) / [English](https://plamo.preferredai.jp/info/plamo-community-license-en)）の対象です：
+  - 個人・学術の非商用利用は無償ですが、**商用・業務利用（社内利用・サービス提供・API 公開等を含む）には PFN 公式サイトでの事前登録**（[登録フォーム](https://forms.gle/mTL8tBLrMYXKNZD56)）および年間売上 10 億円未満の条件（第 3 条第 3 項）を満たす必要があります。
   - Base models: [pfnet/plamo-3-translate-0.8b](https://huggingface.co/pfnet/plamo-3-translate-0.8b), [pfnet/plamo-3-translate-2b](https://huggingface.co/pfnet/plamo-3-translate-2b) (Preferred Networks, Inc.)
   - MTP-D3 drafter (`qat-int4g128` & `vocab-full-49152.npy`): [nilpe0555/PLaMo-3-Translate-0.8B-MTP-drafter-GPU](https://huggingface.co/nilpe0555/PLaMo-3-Translate-0.8B-MTP-drafter-GPU)

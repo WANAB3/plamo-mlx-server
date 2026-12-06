@@ -1,3 +1,7 @@
+# Portions of the Metal kernels in this file are adapted and extended from
+# mlx-lm (`mlx_lm/models/plamo3.py`), Copyright © 2026 Apple Inc., MIT License.
+# See LICENSE for the full third-party license text.
+
 """Batched fused Metal kernels for mlx_lm.models.plamo3.
 
 Extends upstream mlx-lm's B=L=1 plamo3 fused kernels (`plamo3_qk_norm_rope` and
