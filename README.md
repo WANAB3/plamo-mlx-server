@@ -2,7 +2,7 @@
 
 **Built with PLaMo**
 
-Apple Silicon（M4 等）向けに最適化された **PLaMo 3 Translate** 専用の軽量 MLX 推論サーバーです。個人環境（`thinking-ja` / ブラウザ拡張 `Sakutto`）向けに組んだ構成の **公開・保存用リポジトリ** として置いています。
+Apple Silicon（M4 等）向けに最適化された **PLaMo 3 Translate** 専用の軽量 MLX 推論サーバーです。個人環境（`thinking-ja` 等の PFML3 `/v1/completions` クライアント）向けに組んだ構成の **公開・保存用リポジトリ** として置いています。
 
 ## 主な特徴・最適化
 
@@ -53,16 +53,9 @@ python server.py --host 127.0.0.1 --port 8095 --mode mtp --idle-timeout 600
 
 macOS で常駐させる場合は `local.plamo-translate.plist.example` の `YOUR_USER` を書き換えて `~/Library/LaunchAgents/local.plamo-translate.plist` に配置し、`launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.plamo-translate.plist` で起動できます。
 
-## クライアント接続例
+## API / クライアント接続例
 
-### Sakutto（Zen Browser / Firefox / Chrome）
-「ローカルサーバー（実験的）」設定に以下を入力：
-- **サーバー URL**: `http://127.0.0.1:8095/v1`
-- **モデル名**: 空欄（自動検出）または `plamo-3-translate-2b`（`--model-alias` で変更可）
-- **並列数（Parallel）**: `8` 推奨
-
-### thinking-ja
-OpenAI 互換の `/v1/completions`（PFML3 生プロンプト + SSE ストリーミング）として `http://127.0.0.1:8095/v1/completions` にそのまま接続できます。
+OpenAI 互換の `/v1/completions`（PFML3 生プロンプト + SSE ストリーミング / JSON）、`/v1/models`、`/health`、`/v1/models/<alias>/unload` を提供しています。`thinking-ja` など PFML3 形式の `/v1/completions` を送るクライアントから `http://127.0.0.1:8095/v1/completions`（モデル名 `plamo-3-translate-2b`、`--model-alias` で変更可）へそのまま接続できます。
 
 ## クレジット・ライセンス
 
